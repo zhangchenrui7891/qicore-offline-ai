@@ -1,0 +1,31 @@
+name: QiCore 200M training
+on:
+  push:
+    branches: [experiment/decoder-200m]
+    paths: [.github/workflows/train-200m.yml]
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Train and evaluate
+        env:
+          OPENBLAS_NUM_THREADS: "4"
+        run: |
+          free -h
+          python3 -m venv /tmp/qicore-env
+          /tmp/qicore-env/bin/pip install numpy==2.2.6
+          /usr/bin/time -v /tmp/qicore-env/bin/python -u experiment/train_200m.py
+          cat metrics.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qicore-200m-decoder
+          path: |
+            decoder-200m.npz
+            decoder-config.json
+            metrics.json
+          compression-level: 0
+          retention-days: 1
