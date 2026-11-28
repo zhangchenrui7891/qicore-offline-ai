@@ -1,0 +1,28 @@
+name: QiCore CPU training
+on:
+  push:
+    branches: [experiment/v06-cpu-training]
+    paths: [.github/workflows/train-v06.yml]
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Train and evaluate
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+        run: |
+          python3 -m venv /tmp/qicore-env
+          /tmp/qicore-env/bin/pip install numpy==2.2.6
+          /tmp/qicore-env/bin/python experiment/train.py
+          cat metrics.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qicore-trained-decoder
+          path: |
+            experiment/chat.json
+            metrics.json
+          retention-days: 1
