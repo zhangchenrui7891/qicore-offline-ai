@@ -1,0 +1,14 @@
+name: Set up the CPU training environment
+description: Install the package and development tools on Python 3.12
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+        cache: pip
+        cache-dependency-path: pyproject.toml
+    - shell: bash
+      run: |
+        python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch==2.10.0'
+        python -m pip install -e '.[dev]'

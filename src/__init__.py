@@ -1,0 +1,1 @@
+"""QiCore training reference."""

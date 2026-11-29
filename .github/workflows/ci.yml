@@ -1,0 +1,68 @@
+name: Training reference
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+env:
+  OMP_NUM_THREADS: '1'
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'ruff>=0.14,<0.18'
+      - run: ruff check .
+      - run: ruff format --check .
+
+  unit-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-cpu
+      - run: python -m pytest -q
+
+  smoke-train:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-cpu
+      - name: Train the tiny CPU model
+        run: torchrun --standalone --nproc-per-node=1 --module qicore_training.trainer.cli --device cpu --model tiny --output-dir runs/ci-smoke
+      - name: Verify ten losses and the final metric
+        shell: python
+        run: |
+          import json
+          import math
+          from pathlib import Path
+
+          metrics = json.loads(Path("runs/ci-smoke/metrics.json").read_text())
+          losses = metrics["loss"]
+          assert metrics["steps"] == len(losses) == 10, metrics
+          assert all(math.isfinite(loss) and loss > 0 for loss in losses), losses
+          assert metrics["final_loss"] == losses[-1], metrics
+          assert metrics["device"] == "cpu", metrics
+          assert metrics["batch_size"] == 2 and metrics["seq_len"] == 128, metrics
+          assert 0 < metrics["parameter_count"] <= 100_000_000, metrics
+          assert 0 < metrics["training_seconds"] < 900, metrics
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cpu-smoke-metrics
+          path: runs/ci-smoke/metrics.json
+          if-no-files-found: error
+
+  distributed-correctness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-cpu
+      - run: torchrun --standalone --nproc-per-node=2 scripts/verify_distributed.py

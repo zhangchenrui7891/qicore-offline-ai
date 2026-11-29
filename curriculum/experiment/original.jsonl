@@ -1,0 +1,86 @@
+{"id": "orig-001", "instruction": "只给 Python 表达式：列表 items 的最后三个元素。", "response": "items[-3:]", "source": "original"}
+{"id": "orig-002", "instruction": "写一行 Python：将非空字符串 s 按第一个冒号拆成最多两段。", "response": "s.split(':', 1)", "source": "original"}
+{"id": "orig-003", "instruction": "只给 Python 表达式，将整数 n 限制在 0 到 100 之间。", "response": "max(0, min(n, 100))", "source": "original"}
+{"id": "orig-004", "instruction": "只写一个函数，seconds(ms) 将非负毫秒向下取整为秒。", "response": "def seconds(ms):\n    return ms // 1000", "source": "original"}
+{"id": "orig-005", "instruction": "只给 Python 函数 sign(x)，结果为 -1、0 或 1。", "response": "def sign(x):\n    return (x > 0) - (x < 0)", "source": "original"}
+{"id": "orig-006", "instruction": "Write only Python function nonempty(s) returning whether stripped text is nonempty.", "response": "def nonempty(s):\n    return bool(s.strip())", "source": "original"}
+{"id": "orig-007", "instruction": "Write only the Python assignment binding unseen to the set of incoming keys absent from known.", "response": "unseen = set(incoming) - set(known)", "source": "original"}
+{"id": "orig-008", "instruction": "仅写 Python：用 with 打开 UTF-8 文本 path 并赋给 text。", "response": "with open(path, encoding='utf-8') as f:\n    text = f.read()", "source": "original"}
+{"id": "orig-009", "instruction": "Only Python. Define batches(n, size) returning the number of batches needed for n records, size positive.", "response": "def batches(n, size):\n    return (n + size - 1) // size", "source": "original"}
+{"id": "orig-010", "instruction": "仅给 Python 表达式，提取字典 cfg 的 timeout 键，缺省 30。", "response": "cfg.get('timeout', 30)", "source": "original"}
+{"id": "orig-011", "instruction": "只写 Python 断言：rows 应恰好有两个元素。", "response": "assert len(rows) == 2", "source": "original"}
+{"id": "orig-012", "instruction": "Only Python: assert that a file's decoded text contains one newline exactly.", "response": "assert text.count('\\n') == 1", "source": "original"}
+{"id": "orig-013", "instruction": "只给一行 SQL，统计 samples 表中有效字段 value 非空的记录数。", "response": "SELECT COUNT(value) FROM samples;", "source": "original"}
+{"id": "orig-014", "instruction": "Write only SQL. Return distinct team values from jobs, sorted ascending.", "response": "SELECT DISTINCT team FROM jobs ORDER BY team;", "source": "original"}
+{"id": "orig-015", "instruction": "只输出 SQL：从 builds 表中取按 id 降序排列的首行。", "response": "SELECT * FROM builds ORDER BY id DESC LIMIT 1;", "source": "original"}
+{"id": "orig-016", "instruction": "Only SQL: list names from devices where retired_at is null.", "response": "SELECT name FROM devices WHERE retired_at IS NULL;", "source": "original"}
+{"id": "orig-017", "instruction": "给出一个 SQL 谓词：status 为 ready 且 attempts 小于 3。", "response": "status = 'ready' AND attempts < 3", "source": "original"}
+{"id": "orig-018", "instruction": "只给 Git 命令：只列出暂存区和 HEAD 之间不同的文件名。", "response": "git diff --cached --name-only", "source": "original"}
+{"id": "orig-019", "instruction": "Only a git command: show the current commit hash.", "response": "git rev-parse HEAD", "source": "original"}
+{"id": "orig-020", "instruction": "只给 POSIX shell 命令，把变量 label 作为一行写到标准输出。", "response": "printf '%s\\n' \"$label\"", "source": "original"}
+{"id": "orig-021", "instruction": "只输出 HTTP 头，声明响应主体的媒体类型是 JSON。", "response": "Content-Type: application/json", "source": "original"}
+{"id": "orig-022", "instruction": "Return JSON only, keys ordered host then port. Host localhost, TCP port 8123.", "response": "{\"host\":\"localhost\",\"port\":8123}", "source": "original"}
+{"id": "orig-023", "instruction": "扁平 JSON 对象，布尔键 enabled 置假，数组键 tags 为空。只输出紧凑 JSON。", "response": "{\"enabled\":false,\"tags\":[]}", "source": "original"}
+{"id": "orig-024", "instruction": "Only a JSON array: stable-deduplicate the sequence build,lint,build,test.", "response": "[\"build\",\"lint\",\"test\"]", "source": "original"}
+{"id": "orig-025", "instruction": "用逗号连接并按数值升序列出这三个端口：9000、22、443。不要空格。", "response": "22,443,9000", "source": "original"}
+{"id": "orig-026", "instruction": "只输出 snake_case 名称：CacheEntryCount。", "response": "cache_entry_count", "source": "original"}
+{"id": "orig-027", "instruction": "仅输出日志级别：缓存读取失败但已成功回退到本地副本。可选 INFO、WARN、FATAL。", "response": "WARN", "source": "original"}
+{"id": "orig-028", "instruction": "A migration adds a nullable display_name column. Can existing rows omit a value? Reply YES or NO.", "response": "YES", "source": "original"}
+{"id": "orig-029", "instruction": "只用一句中文说明，为什么在发布前对制品计算哈希？", "response": "用于核对发布制品的内容是否发生变化。", "source": "original"}
+{"id": "orig-030", "instruction": "One sentence: why use a monotonic clock for measuring elapsed time?", "response": "It is unaffected by wall-clock adjustments.", "source": "original"}
+{"id": "orig-031", "instruction": "Return only a Python expression. Extract the file extension from pathlib.Path variable p.", "response": "p.suffix", "source": "original"}
+{"id": "orig-032", "instruction": "只给 Python 表达式：判断文本 token 是否以 cfg_ 开头。", "response": "token.startswith('cfg_')", "source": "original"}
+{"id": "orig-033", "instruction": "A value typed as Optional[int] may be absent. Reply with the Python singleton literal for absence.", "response": "None", "source": "original"}
+{"id": "orig-034", "instruction": "只给 POSIX 命令：计算 report.txt 的行数，用输入重定向。", "response": "wc -l < report.txt", "source": "original"}
+{"id": "orig-035", "instruction": "Return one CSS selector only: any button with aria-expanded equal to true.", "response": "button[aria-expanded=\"true\"]", "source": "original"}
+{"id": "orig-036", "instruction": "仅给 YAML 单行：布尔字段 dry_run 的值为真。", "response": "dry_run: true", "source": "original"}
+{"id": "orig-037", "instruction": "Only the HTTP method: a client wants just the response headers of an existing resource.", "response": "HEAD", "source": "original"}
+{"id": "orig-038", "instruction": "只输出复杂度：二分查找 n 个已排序元素的最坏时间。", "response": "O(log n)", "source": "original"}
+{"id": "orig-039", "instruction": "Only one Big-O term: space needed for one fixed-size counter independent of input length.", "response": "O(1)", "source": "original"}
+{"id": "orig-040", "instruction": "仅给一个 Pytest 断言，验证 absolute(-3) 返回 3。", "response": "assert absolute(-3) == 3", "source": "original"}
+{"id": "orig-041", "instruction": "Name=cli, port=12. Emit compact JSON with string key name then integer key port.", "response": "{\"name\":\"cli\",\"port\":12}", "source": "original"}
+{"id": "orig-042", "instruction": "端口号为 12。仅写最少位数的十六进制小写字符串，省略前缀。", "response": "c", "source": "original"}
+{"id": "orig-043", "instruction": "是否启用组件 cli：启用。仅输出 JSON 布尔字面量。", "response": "true", "source": "original"}
+{"id": "orig-044", "instruction": "Name=api, port=32. Emit compact JSON with string key name then integer key port.", "response": "{\"name\":\"api\",\"port\":32}", "source": "original"}
+{"id": "orig-045", "instruction": "端口号为 32。仅写最少位数的十六进制小写字符串，省略前缀。", "response": "20", "source": "original"}
+{"id": "orig-046", "instruction": "是否启用组件 api：关闭。仅输出 JSON 布尔字面量。", "response": "false", "source": "original"}
+{"id": "orig-047", "instruction": "Name=node, port=44. Emit compact JSON with string key name then integer key port.", "response": "{\"name\":\"node\",\"port\":44}", "source": "original"}
+{"id": "orig-048", "instruction": "端口号为 44。仅写最少位数的十六进制小写字符串，省略前缀。", "response": "2c", "source": "original"}
+{"id": "orig-049", "instruction": "是否启用组件 node：启用。仅输出 JSON 布尔字面量。", "response": "true", "source": "original"}
+{"id": "orig-050", "instruction": "Name=queue, port=97. Emit compact JSON with string key name then integer key port.", "response": "{\"name\":\"queue\",\"port\":97}", "source": "original"}
+{"id": "orig-051", "instruction": "端口号为 97。仅写最少位数的十六进制小写字符串，省略前缀。", "response": "61", "source": "original"}
+{"id": "orig-052", "instruction": "是否启用组件 queue：关闭。仅输出 JSON 布尔字面量。", "response": "false", "source": "original"}
+{"id": "orig-053", "instruction": "Name=mail, port=54. Emit compact JSON with string key name then integer key port.", "response": "{\"name\":\"mail\",\"port\":54}", "source": "original"}
+{"id": "orig-054", "instruction": "端口号为 54。仅写最少位数的十六进制小写字符串，省略前缀。", "response": "36", "source": "original"}
+{"id": "orig-055", "instruction": "是否启用组件 mail：启用。仅输出 JSON 布尔字面量。", "response": "true", "source": "original"}
+{"id": "orig-056", "instruction": "Name=jobs, port=61. Emit compact JSON with string key name then integer key port.", "response": "{\"name\":\"jobs\",\"port\":61}", "source": "original"}
+{"id": "orig-057", "instruction": "端口号为 61。仅写最少位数的十六进制小写字符串，省略前缀。", "response": "3d", "source": "original"}
+{"id": "orig-058", "instruction": "是否启用组件 jobs：关闭。仅输出 JSON 布尔字面量。", "response": "false", "source": "original"}
+{"id": "orig-059", "instruction": "超过配额才告警。已用 8，配额 10。只给 ALERT 或 OK。", "response": "OK", "source": "original"}
+{"id": "orig-060", "instruction": "A queue has 8 jobs and can process 10 per batch. Reply only with batches needed.", "response": "1", "source": "original"}
+{"id": "orig-061", "instruction": "超过配额才告警。已用 12，配额 10。只给 ALERT 或 OK。", "response": "ALERT", "source": "original"}
+{"id": "orig-062", "instruction": "A queue has 12 jobs and can process 10 per batch. Reply only with batches needed.", "response": "2", "source": "original"}
+{"id": "orig-063", "instruction": "超过配额才告警。已用 0，配额 8。只给 ALERT 或 OK。", "response": "OK", "source": "original"}
+{"id": "orig-064", "instruction": "A queue has 0 jobs and can process 8 per batch. Reply only with batches needed.", "response": "0", "source": "original"}
+{"id": "orig-065", "instruction": "超过配额才告警。已用 8，配额 8。只给 ALERT 或 OK。", "response": "OK", "source": "original"}
+{"id": "orig-066", "instruction": "A queue has 8 jobs and can process 8 per batch. Reply only with batches needed.", "response": "1", "source": "original"}
+{"id": "orig-067", "instruction": "超过配额才告警。已用 25，配额 20。只给 ALERT 或 OK。", "response": "ALERT", "source": "original"}
+{"id": "orig-068", "instruction": "A queue has 25 jobs and can process 20 per batch. Reply only with batches needed.", "response": "2", "source": "original"}
+{"id": "orig-069", "instruction": "超过配额才告警。已用 3，配额 9。只给 ALERT 或 OK。", "response": "OK", "source": "original"}
+{"id": "orig-070", "instruction": "A queue has 3 jobs and can process 9 per batch. Reply only with batches needed.", "response": "1", "source": "original"}
+{"id": "orig-071", "instruction": "超过配额才告警。已用 30，配额 30。只给 ALERT 或 OK。", "response": "OK", "source": "original"}
+{"id": "orig-072", "instruction": "A queue has 30 jobs and can process 30 per batch. Reply only with batches needed.", "response": "1", "source": "original"}
+{"id": "orig-073", "instruction": "超过配额才告警。已用 31，配额 30。只给 ALERT 或 OK。", "response": "ALERT", "source": "original"}
+{"id": "orig-074", "instruction": "A queue has 31 jobs and can process 30 per batch. Reply only with batches needed.", "response": "2", "source": "original"}
+{"id": "orig-075", "instruction": "Python expression only: retrieve size from options with fallback 4.", "response": "options.get('size', 4)", "source": "original"}
+{"id": "orig-076", "instruction": "Python expression only: retrieve ttl from options with fallback 60.", "response": "options.get('ttl', 60)", "source": "original"}
+{"id": "orig-077", "instruction": "Python expression only: retrieve debug from options with fallback False.", "response": "options.get('debug', False)", "source": "original"}
+{"id": "orig-078", "instruction": "Python expression only: retrieve level from options with fallback 'info'.", "response": "options.get('level', 'info')", "source": "original"}
+{"id": "orig-079", "instruction": "Python expression only: retrieve name from options with fallback 'app'.", "response": "options.get('name', 'app')", "source": "original"}
+{"id": "orig-080", "instruction": "Python expression only: retrieve depth from options with fallback 2.", "response": "options.get('depth', 2)", "source": "original"}
+{"id": "orig-081", "instruction": "仅输出 SQL，查询 jobs 表中 owner 列的所有不同值。", "response": "SELECT DISTINCT owner FROM jobs;", "source": "original"}
+{"id": "orig-082", "instruction": "仅输出 SQL，查询 assets 表中 format 列的所有不同值。", "response": "SELECT DISTINCT format FROM assets;", "source": "original"}
+{"id": "orig-083", "instruction": "仅输出 SQL，查询 reports 表中 state 列的所有不同值。", "response": "SELECT DISTINCT state FROM reports;", "source": "original"}
+{"id": "orig-084", "instruction": "仅输出 SQL，查询 nodes 表中 region 列的所有不同值。", "response": "SELECT DISTINCT region FROM nodes;", "source": "original"}
+{"id": "orig-085", "instruction": "仅输出 SQL，查询 users 表中 role 列的所有不同值。", "response": "SELECT DISTINCT role FROM users;", "source": "original"}
+{"id": "orig-086", "instruction": "仅输出 SQL，查询 tasks 表中 priority 列的所有不同值。", "response": "SELECT DISTINCT priority FROM tasks;", "source": "original"}

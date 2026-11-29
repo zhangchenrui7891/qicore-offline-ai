@@ -1,0 +1,8 @@
+{"id": "leap", "instruction": "只输出 Python 函数 leap_year(year)，按公历规则判断闰年，返回布尔值。", "response": "def leap_year(year):\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)", "source": "exercises/practice/leap/.meta/example.py"}
+{"id": "reverse-string", "instruction": "只写 Python 函数 reverse(text=\"\")，返回逆序字符串，默认输入为空串。", "response": "def reverse(text=\"\"):\n    return text[::-1]", "source": "exercises/practice/reverse-string/.meta/example.py"}
+{"id": "hamming", "instruction": "实现 distance(strand_a, strand_b)，返回不同位置数。长度不等时抛 ValueError。只输出 Python 代码。", "response": "def distance(strand_a, strand_b):\n    if len(strand_a) != len(strand_b):\n        raise ValueError('Strands must be of equal length.')\n\n    return sum(a_part != b_part for a_part, b_part in zip(strand_a, strand_b))", "source": "exercises/practice/hamming/.meta/example.py"}
+{"id": "isogram", "instruction": "实现 is_isogram(string)，忽略非字母和大小写，有重复字母返回 False。只给函数。", "response": "def is_isogram(string):\n    characters_lower = [char.lower() for char in string if char.isalpha()]\n    return len(set(characters_lower)) == len(characters_lower)", "source": "exercises/practice/isogram/.meta/example.py"}
+{"id": "git-staged", "instruction": "只给一条 Git 命令，显示已经暂存、将在下次提交中纳入的改动。", "response": "git diff --staged", "source": "original"}
+{"id": "git-unstaged", "instruction": "只输出一条命令，对比工作区与暂存区的改动。", "response": "git diff", "source": "original"}
+{"id": "review-edge", "instruction": "审查 def first(xs): return xs[0]。契约要求空列表返回 None。只给一个能暴露缺陷的 pytest 断言。", "response": "assert first([]) is None", "source": "original"}
+{"id": "clarify", "instruction": "工单只写了“清理重复订单”。现在只能提出一个澄清问题，必须同时问清重复判据和保留规则。", "response": "用哪些字段判定订单重复，每组重复订单应保留哪一条？", "source": "original"}

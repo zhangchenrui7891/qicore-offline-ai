@@ -1,0 +1,6 @@
+{"id":"git-branch","instruction":"只写一条只读 Git 命令：在普通分支上，仅显示当前分支名。使用 git branch 的长选项。","check":"argv","accepted":["git branch --show-current"]}
+{"id":"git-file","instruction":"审查未提交的代码。只输出一条 Git 命令，比较工作树与索引中 src/cache.py 的差异。用 -- 分隔文件路径。","check":"argv","accepted":["git diff -- src/cache.py","git diff -- ./src/cache.py"]}
+{"id":"incident-json","instruction":"CI 运行记录：build 成功，lint 失败。只返回一行 JSON 对象，键 failed 为失败的作业名，键 retry 为布尔值 false。","check":"json","accepted":["{\"failed\":\"lint\",\"retry\":false}"]}
+{"id":"http-range","instruction":"整数 s 是 HTTP 状态码。只写一行 Python 布尔表达式，判断 s 是否属于 400 至 499（含两端）；使用比较运算。","check":"expr","accepted":["400 <= s <= 499","400 <= s < 500","399 < s < 500","s >= 400 and s <= 499","s >= 400 and s < 500","s > 399 and s < 500","499 >= s >= 400","500 > s >= 400"]}
+{"id":"test-boundary","instruction":"契约：整数 n 达到 5 时 ready(n) 返回布尔真。旧代码错误地用 n > 5 判断。只给一行 Python assert，对恰好触发错误的输入检查真值。","check":"stmt","accepted":["assert ready(5)","assert ready(5) is True","assert True is ready(5)","assert ready(5) == True","assert True == ready(5)"]}
+{"id":"clarify-retry","instruction":"工单写“请求失败后重试”。为确定请求总次数，先选最有用的澄清问题。A 用哪种日志颜色？ B 最多重试几次，含首次请求吗？ C 文件叫什么？只回复一个选项字母。","check":"literal","accepted":["B"]}

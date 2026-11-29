@@ -1,0 +1,2 @@
+{"id": "git-status", "instruction": "只输出 Git 命令，要求以短格式显示工作区状态，使用 --short 选项。", "response": "git status --short", "source": "original"}
+{"id": "absent-default", "instruction": "给定字典 d。只输出表达式，使用 get 和双引号，取键 count，缺失时返回整数 0。", "response": "d.get(\"count\", 0)", "source": "original"}
