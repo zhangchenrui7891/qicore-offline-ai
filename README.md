@@ -57,3 +57,27 @@ python curriculum/evaluate.py runs/engineering-100m/checkpoint.pt
 每轮恢复模型和 AdamW 状态，按已完成步数定位数据流，再训练 10 步。运行两条格式约束题后，将可续训权重轮换到 `runs/engineering-cycle/latest.pt`，按累计步数保留 JSON 格式的 loss、得分和生成字节。该权重表示最近完成评测的实验版本。评测脚本失败时保留上轮权重。单轮执行使用 `python scripts/engineering_cycle.py`。停止常驻进程后，可用同一命令加 `--repeat` 恢复；云实例暂停期间调度也会暂停。长期比较需要另外保留从未用于调参的盲测任务；现有两题用于追踪回归。
 
 调度状态、故障恢复及常驻运行条件见[五小时续训任务](scripts/README.md)。
+
+## 本地中文连续对话
+
+使用 Qwen2.5-0.5B-Instruct 的 Q4_K_M 预训练指令权重，配合 llama.cpp 在 CPU 推理。终端会逐段显示模型回复，并在内存中保留最近八轮问答。输入 `/clear` 开始新会话，输入 `/quit` 退出。这个约 5 亿参数的模型用于本地聊天，原有 CI 的 1 亿参数训练上限继续适用。
+
+在 Linux 上准备 Git、C/C++ 编译器和 CMake 3.25+。从仓库根目录运行以下命令，首次构建和下载后可以断网使用。
+
+```bash
+git clone --depth 1 --branch b7389 https://github.com/ggml-org/llama.cpp.git .venv/llama.cpp
+cmake -S .venv/llama.cpp -B .venv/llama.cpp/build \
+  -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=ON -DLLAMA_CURL=OFF
+cmake --build .venv/llama.cpp/build --target llama-server -j 4
+
+mkdir -p runs/chat
+curl -fL --retry 2 \
+  https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf \
+  -o runs/chat/model.gguf.part &&
+  mv runs/chat/model.gguf.part runs/chat/model.gguf
+
+.venv/llama.cpp/build/bin/llama-server -m runs/chat/model.gguf \
+  --alias qicore-zh --host 127.0.0.1 --port 8765 -c 4096 -t 4 -ngl 0
+```
+
+服务显示 ready 后，从另一个终端运行 `python3 scripts/chat_zh.py`。例如先输入“我叫小林，正在学 Python”，再输入“我叫什么？请用一句话复述我在学什么”。也可传入 `--prompt '用一句话解释什么是单元测试'`，回答一次后退出。若云端下载返回 403，需要先在环境设置中应用 Hugging Face 下载域名的访问权限。[权重来源](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) · [推理引擎](https://github.com/ggml-org/llama.cpp/tree/b7389)
